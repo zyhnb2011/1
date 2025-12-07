@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支付宝支付</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #00A0E9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        
+        .payment-container {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .alipay-logo {
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+        
+        .qr-code-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            display: inline-block;
+        }
+        
+        .qr-code {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .merchant-info {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .instructions {
+            color: white;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* 倒计时样式已取消 */
+    </style>
+</head>
+<body>
+    <!-- 支付倒计时已取消 -->
+    
+    <div class="payment-container">
+        <div class="alipay-logo">
+            <svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="120" height="40" rx="5" fill="white"/>
+                <path d="M40 10C44.4183 10 48 13.5817 48 18C48 22.4183 44.4183 26 40 26C35.5817 26 32 22.4183 32 18C32 13.5817 35.5817 10 40 10Z" fill="#1677FF"/>
+                <path d="M40 14C38.8954 14 38 14.8954 38 16C38 17.1046 38.8954 18 40 18C41.1046 18 42 17.1046 42 16C42 14.8954 41.1046 14 40 14Z" fill="#1677FF"/>
+                <path d="M40 20C38.8954 20 38 20.8954 38 22C38 23.1046 38.8954 24 40 24C41.1046 24 42 23.1046 42 22C42 20.8954 41.1046 20 40 20Z" fill="#1677FF"/>
+                <path d="M52 10C56.4183 10 60 13.5817 60 18C60 22.4183 56.4183 26 52 26C47.5817 26 44 22.4183 44 18C44 13.5817 47.5817 10 52 10Z" fill="#1677FF"/>
+                <path d="M48 16C48 18.2091 49.7909 20 52 20C54.2091 20 56 18.2091 56 16C56 13.7909 54.2091 12 52 12C49.7909 12 48 13.7909 48 16Z" fill="#1677FF"/>
+                <path d="M64 10C68.4183 10 72 13.5817 72 18C72 22.4183 68.4183 26 64 26C59.5817 26 56 22.4183 56 18C56 13.5817 59.5817 10 64 10Z" fill="#1677FF"/>
+                <path d="M60 16C60 18.2091 61.7909 20 64 20C66.2091 20 68 18.2091 68 16C68 13.7909 66.2091 12 64 12C61.7909 12 60 13.7909 60 16Z" fill="#1677FF"/>
+                <path d="M76 10C80.4183 10 84 13.5817 84 18C84 22.4183 80.4183 26 76 26C71.5817 26 68 22.4183 68 18C68 13.5817 71.5817 10 76 10Z" fill="#1677FF"/>
+                <path d="M72 16C72 18.2091 73.7909 20 76 20C78.2091 20 80 18.2091 80 16C80 13.7909 78.2091 12 76 12C73.7909 12 72 13.7909 72 16Z" fill="#1677FF"/>
+            </svg>
+        </div>
+        
+        <h1>推荐使用支付宝</h1>
+        
+        <div class="qr-code-container">
+            <a href="https://qr.alipay.com/fkx18544uwqjjsrjlfwh223" target="_blank" style="display: inline-block; text-decoration: none;">
+                <img src="https://qr.alipay.com/fkx18544uwqjjsrjlfwh223" alt="支付宝二维码" class="qr-code">
+            </a>
+            <div class="merchant-info">
+                <p>曾精(**辉)</p>
+            </div>
+        </div>
+        
+        <p class="instructions">打开支付宝[扫一扫]</p>
+    </div>
+
+    <!-- 倒计时功能已取消 -->
+</body>
+</html>

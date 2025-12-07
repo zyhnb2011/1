@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - Zz代刷商城</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 个人中心页面样式 */
+        .profile-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .profile-header:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+        
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            color: white;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .change-avatar-btn {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 8px;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            border-radius: 0 0 50% 50%;
+            font-size: 12px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .profile-avatar:hover .change-avatar-btn {
+            opacity: 1;
+        }
+
+        .change-avatar-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .profile-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+            letter-spacing: 0.5px;
+        }
+        
+        .profile-phone {
+            font-size: 16px;
+            opacity: 0.95;
+            margin: 10px 0;
+        }
+        
+        .profile-content {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .profile-sidebar {
+            flex: 0 0 280px;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .profile-sidebar:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .profile-menu li {
+            margin-bottom: 12px;
+        }
+        
+        .profile-menu button {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            background: #f8f9fa;
+            color: #495057;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-menu button::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .profile-menu button:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(8px);
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .profile-menu button:hover::before {
+            transform: scaleY(1);
+        }
+        
+        .profile-menu button.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 6px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .profile-menu button.active::before {
+            transform: scaleY(1);
+        }
+        
+        .profile-main {
+            flex: 1;
+            min-width: 350px;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .profile-main:hover {
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .profile-section.active {
+            display: block;
+        }
+        
+        .profile-section h3 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #2d3748;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .btn {
+            padding: 14px 30px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+        
+        .alert {
+            padding: 18px 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            display: none;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .alert.success {
+            background: linear-gradient(135deg, #c6f6d5 0%, #9ae6b4 100%);
+            color: #22543d;
+            border: 2px solid #9ae6b4;
+            display: block;
+        }
+        
+        .alert.error {
+            background: linear-gradient(135deg, #fed7d7 0%, #fc8181 100%);
+            color: #742a2a;
+            border: 2px solid #fc8181;
+            display: block;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 10px;
+            }
+            
+            .profile-header {
+                padding: 20px 15px;
+            }
+            
+            .profile-avatar {
+                width: 120px;
+                height: 120px;
+                font-size: 48px;
+            }
+            
+            .profile-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .profile-sidebar {
+                flex: 1;
+                padding: 20px;
+            }
+            
+            .profile-main {
+                padding: 20px;
+                min-width: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-name {
+                font-size: 24px;
+            }
+            
+            .profile-phone {
+                font-size: 14px;
+            }
+            
+            .profile-menu button {
+                padding: 12px 16px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+        <header>
+            <nav>
+                <div class="logo">
+                    <h1 id="website-title">Zz代刷商城</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">首页</a></li>
+                    <li class="dropdown">
+                        <a href="category.html">分类</a>
+                        <div class="dropdown-content">
+                            <a href="category.html?cat=electronics">电子产品</a>
+                            <a href="category.html?cat=clothing">服装</a>
+                            <a href="category.html?cat=home">家居</a>
+                            <a href="category.html?cat=books">书籍</a>
+                            <a href="category.html?cat=beauty">美妆</a>
+                            <a href="category.html?cat=sports">运动</a>
+                        </div>
+                    </li>
+                    <li><a href="about.html">关于我们</a></li>
+                    <li><a href="customer-service.html">在线客服</a></li>
+                </ul>
+                <div class="user-actions">
+                    <div class="auth-buttons" id="authButtons">
+                        <a href="login.html" class="login-btn">登录</a>
+                        <a href="register.html" class="register-btn">注册</a>
+                    </div>
+                    <div class="user-info" id="user-info" style="display: none;">
+                        <span id="username-display"></span>
+                        <a href="profile.html" id="profile-btn">个人中心</a>
+                        <a href="order-history.html" id="order-history-btn">我的订单</a>
+                        <a href="#" id="logout-btn">登出</a>
+                    </div>
+                </div>
+                <div class="cart-icon">
+                    <a href="cart.html">
+                        <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="购物车">
+                        <span id="cart-count">0</span>
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+    <!-- 主要内容区 -->
+    <main class="profile-container">
+        <!-- 个人中心头部 -->
+        <div class="profile-header">
+            <div class="profile-avatar">
+                <img id="avatar-image" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+                <span id="avatar-initial">U</span>
+                <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                <button id="change-avatar-btn" class="change-avatar-btn">更换头像</button>
+            </div>
+            <div class="profile-name" id="profile-username">用户名</div>
+            <div class="profile-phone" id="profile-phone">手机号</div>
+        </div>
+
+        <!-- 个人中心内容 -->
+        <div class="profile-content">
+            <!-- 侧边菜单 -->
+            <div class="profile-sidebar">
+                <ul class="profile-menu">
+                    <li><button id="menu-profile" class="active" onclick="switchSection('profile-info')">个人信息</button></li>
+                    <li><button id="menu-password" onclick="switchSection('change-password')">修改密码</button></li>
+                    <li><button id="menu-address" onclick="switchSection('address-management')">地址管理</button></li>
+                    <li><button id="menu-favorites" onclick="switchSection('favorites')">我的收藏</button></li>
+                    <li><button id="menu-history" onclick="switchSection('browsing-history')">浏览历史</button></li>
+                    <li><button id="menu-orders" onclick="window.location.href='order-history.html'">我的订单</button></li>
+                    <li><button id="menu-service" onclick="window.location.href='customer-service.html'">在线客服</button></li>
+                </ul>
+            </div>
+
+            <!-- 主内容区 -->
+            <div class="profile-main">
+                <!-- 个人信息编辑 -->
+                <div id="profile-info" class="profile-section active">
+                    <h3>个人信息</h3>
+                    <div class="alert" id="profile-alert"></div>
+                    <form id="profile-form">
+                        <div class="form-group">
+                            <label for="edit-username">用户名</label>
+                            <input type="text" id="edit-username" name="username" placeholder="请输入用户名">
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-phone">手机号</label>
+                            <input type="tel" id="edit-phone" name="phone" placeholder="请输入手机号">
+                        </div>
+                        <button type="submit" class="btn btn-primary">保存修改</button>
+                    </form>
+                </div>
+
+                <!-- 修改密码 -->
+                <div id="change-password" class="profile-section">
+                    <h3>修改密码</h3>
+                    <div class="alert" id="password-alert"></div>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="current-password">当前密码</label>
+                            <input type="password" id="current-password" name="current-password" placeholder="请输入当前密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">新密码</label>
+                            <input type="password" id="new-password" name="new-password" placeholder="请输入新密码">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-password">确认新密码</label>
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="请再次输入新密码">
+                        </div>
+                        <button type="submit" class="btn btn-primary">修改密码</button>
+                    </form>
+                </div>
+
+                <!-- 地址管理 -->
+                <div id="address-management" class="profile-section">
+                    <div class="section-header">
+                        <h3>地址管理</h3>
+                        <button class="btn btn-primary" onclick="showAddAddressForm()">添加新地址</button>
+                    </div>
+                    <div class="alert" id="address-alert"></div>
+                    
+                    <!-- 地址列表 -->
+                    <div id="address-list" class="address-list">
+                        <!-- 地址项将通过JavaScript动态生成 -->
+                    </div>
+                    
+                    <!-- 添加/编辑地址表单 -->
+                    <div id="address-form-container" class="address-form-container" style="display: none;">
+                        <h4 id="address-form-title">添加新地址</h4>
+                        <form id="address-form">
+                            <input type="hidden" id="address-id" name="addressId">
+                            <div class="form-group">
+                                <label for="address-name">收件人</label>
+                                <input type="text" id="address-name" name="name" placeholder="请输入收件人姓名" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-phone">联系电话</label>
+                                <input type="tel" id="address-phone" name="phone" placeholder="请输入联系电话" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-province">省份</label>
+                                <input type="text" id="address-province" name="province" placeholder="请输入省份" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-city">城市</label>
+                                <input type="text" id="address-city" name="city" placeholder="请输入城市" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-district">区县</label>
+                                <input type="text" id="address-district" name="district" placeholder="请输入区县" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="address-detail">详细地址</label>
+                                <textarea id="address-detail" name="detail" placeholder="请输入详细地址" rows="3" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="address-default" name="isDefault"> 设置为默认地址
+                                </label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">保存地址</button>
+                                <button type="button" class="btn btn-secondary" onclick="hideAddressForm()">取消</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 收藏夹 -->
+                <div id="favorites" class="profile-section">
+                    <h3>我的收藏</h3>
+                    <div class="alert" id="favorites-alert"></div>
+                    <div id="favorites-list" class="favorites-list">
+                        <!-- 收藏商品列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 浏览历史 -->
+                <div id="browsing-history" class="profile-section">
+                    <div class="section-header">
+                        <h3>浏览历史</h3>
+                        <button class="btn btn-secondary" onclick="clearBrowsingHistory()">清空历史</button>
+                    </div>
+                    <div class="alert" id="history-alert"></div>
+                    <div id="history-list" class="history-list">
+                        <!-- 浏览历史记录将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2025 Zz代刷商城. 保留所有权利.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // 页面加载完成后初始化
+        window.addEventListener('DOMContentLoaded', function() {
+            // 检查用户是否登录
+            if (!userAuth.isLoggedIn()) {
+                alert('请先登录');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // 加载用户信息
+            loadUserProfile();
+
+            // 绑定表单提交事件
+            document.getElementById('profile-form').addEventListener('submit', updateProfile);
+            document.getElementById('password-form').addEventListener('submit', updatePassword);
+        });
+
+        // 切换内容区域
+        function switchSection(sectionId) {
+            // 移除所有活动状态
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.profile-menu button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 激活选中的区域
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[onclick="switchSection('${sectionId}')"]`).classList.add('active');
+        }
+
+        // 加载用户信息
+        function loadUserProfile() {
+            const user = userAuth.getCurrentUser();
+            if (user) {
+                // 更新页面上的用户信息
+                document.getElementById('profile-username').textContent = user.username;
+                document.getElementById('profile-phone').textContent = user.phone;
+                
+                // 加载头像
+                const avatarImage = document.getElementById('avatar-image');
+                const avatarInitial = document.getElementById('avatar-initial');
+                
+                if (user.avatar) {
+                    avatarImage.src = user.avatar;
+                    avatarImage.style.display = 'block';
+                    avatarInitial.style.display = 'none';
+                } else {
+                    avatarImage.style.display = 'none';
+                    avatarInitial.style.display = 'block';
+                    avatarInitial.textContent = user.username.charAt(0).toUpperCase();
+                }
+
+                // 填充表单
+                document.getElementById('edit-username').value = user.username;
+                document.getElementById('edit-phone').value = user.phone;
+            }
+        }
+        
+        // 头像上传功能
+        document.getElementById('change-avatar-btn').addEventListener('click', () => {
+            document.getElementById('avatar-upload').click();
+        });
+        
+        document.getElementById('avatar-upload').addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const avatarImage = document.getElementById('avatar-image');
+                    const avatarInitial = document.getElementById('avatar-initial');
+                    
+                    avatarImage.src = event.target.result;
+                    avatarImage.style.display = 'block';
+                    avatarInitial.style.display = 'none';
+                    
+                    // 保存头像到用户信息
+                    const user = userAuth.getCurrentUser();
+                    userAuth.updateUserInfo(user.id, { avatar: event.target.result });
+                    
+                    // 使用现有的showAlert函数显示成功消息
+                    const profileAlert = document.getElementById('profile-alert');
+                    showAlert(profileAlert, '头像更新成功', 'success');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 更新个人信息
+        function updateProfile(e) {
+            e.preventDefault();
+            const username = document.getElementById('edit-username').value;
+            const phone = document.getElementById('edit-phone').value;
+            const alertElement = document.getElementById('profile-alert');
+            const user = userAuth.getCurrentUser();
+
+            // 验证表单
+            if (!username || !phone) {
+                showAlert(alertElement, '请填写完整信息', 'error');
+                return;
+            }
+
+            // 调用更新方法
+            const result = userAuth.updateUserInfo(user.id, { username, phone });
+            if (result.success) {
+                showAlert(alertElement, result.message, 'success');
+                // 更新页面显示
+                loadUserProfile();
+            } else {
+                showAlert(alertElement, result.message, 'error');
+            }
+        }
+
+        // 更新密码
+        function updatePassword(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const alertElement = document.getElementById('password-alert');
+            const user = userAuth.getCurrentUser();
+
+            // 验证表单
+            if (!currentPassword || !newPassword || !confirmPassword) {
+                showAlert(alertElement, '请填写完整信息', 'error');
+                return;
+            }
+
+            if (newPassword !== confirmPassword) {
+                showAlert(alertElement, '两次输入的密码不一致', 'error');
+                return;
+            }
+
+            // 调用更新方法
+            const result = userAuth.changePassword(user.id, currentPassword, newPassword);
+            if (result.success) {
+                showAlert(alertElement, result.message, 'success');
+                // 清空表单
+                document.getElementById('password-form').reset();
+            } else {
+                showAlert(alertElement, result.message, 'error');
+            }
+        }
+
+        // 显示提示信息
+        function showAlert(element, message, type) {
+            element.textContent = message;
+            element.className = `alert ${type}`;
+            
+            // 3秒后自动隐藏
+            setTimeout(() => {
+                element.classList.remove(type);
+                element.textContent = '';
+            }, 3000);
+        }
+
+        // 地址管理相关函数
+        function showAddAddressForm() {
+            document.getElementById('address-form-title').textContent = '添加新地址';
+            document.getElementById('address-form').reset();
+            document.getElementById('address-id').value = '';
+            document.getElementById('address-form-container').style.display = 'block';
+        }
+
+        function hideAddressForm() {
+            document.getElementById('address-form-container').style.display = 'none';
+        }
+
+        function loadAddresses() {
+            const user = userAuth.getCurrentUser();
+            const addresses = userAuth.getAddresses(user.id);
+            const addressList = document.getElementById('address-list');
+            
+            addressList.innerHTML = '';
+            
+            if (addresses.length === 0) {
+                addressList.innerHTML = '<p class="empty-message">暂无地址，点击"添加新地址"按钮添加</p>';
+                return;
+            }
+            
+            addresses.forEach(address => {
+                renderAddress(address);
+            });
+        }
+
+        function renderAddress(address) {
+            const addressList = document.getElementById('address-list');
+            const addressItem = document.createElement('div');
+            addressItem.className = 'address-item';
+            addressItem.dataset.addressId = address.id;
+            
+            const defaultBadge = address.isDefault ? '<span class="default-badge">默认</span>' : '';
+            
+            addressItem.innerHTML = `
+                <div class="address-info">
+                    ${defaultBadge}
+                    <div class="address-contact">${address.name} ${address.phone}</div>
+                    <div class="address-detail">${address.province} ${address.city} ${address.district} ${address.detail}</div>
+                </div>
+                <div class="address-actions">
+                    <button class="btn btn-sm btn-secondary" onclick="editAddress('${address.id}')">编辑</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteAddress('${address.id}')">删除</button>
+                    ${!address.isDefault ? `<button class="btn btn-sm btn-primary" onclick="setDefaultAddress('${address.id}')">设为默认</button>` : ''}
+                </div>
+            `;
+            
+            addressList.appendChild(addressItem);
+        }
+
+        function editAddress(addressId) {
+            const user = userAuth.getCurrentUser();
+            const address = user.addresses.find(addr => addr.id === addressId);
+            
+            if (!address) return;
+            
+            document.getElementById('address-form-title').textContent = '编辑地址';
+            document.getElementById('address-id').value = address.id;
+            document.getElementById('address-name').value = address.name;
+            document.getElementById('address-phone').value = address.phone;
+            document.getElementById('address-province').value = address.province;
+            document.getElementById('address-city').value = address.city;
+            document.getElementById('address-district').value = address.district;
+            document.getElementById('address-detail').value = address.detail;
+            document.getElementById('address-default').checked = address.isDefault;
+            
+            document.getElementById('address-form-container').style.display = 'block';
+        }
+
+        function deleteAddress(addressId) {
+            if (confirm('确定要删除此地址吗？')) {
+                const user = userAuth.getCurrentUser();
+                const result = userAuth.deleteAddress(user.id, addressId);
+                const alertElement = document.getElementById('address-alert');
+                
+                if (result.success) {
+                    showAlert(alertElement, result.message, 'success');
+                    loadAddresses();
+                } else {
+                    showAlert(alertElement, result.message, 'error');
+                }
+            }
+        }
+
+        function setDefaultAddress(addressId) {
+            const user = userAuth.getCurrentUser();
+            const result = userAuth.setDefaultAddress(user.id, addressId);
+            const alertElement = document.getElementById('address-alert');
+            
+            if (result.success) {
+                showAlert(alertElement, result.message, 'success');
+                loadAddresses();
+            } else {
+                showAlert(alertElement, result.message, 'error');
+            }
+        }
+
+        function handleAddressSubmit(e) {
+            e.preventDefault();
+            
+            const addressId = document.getElementById('address-id').value;
+            const name = document.getElementById('address-name').value;
+            const phone = document.getElementById('address-phone').value;
+            const province = document.getElementById('address-province').value;
+            const city = document.getElementById('address-city').value;
+            const district = document.getElementById('address-district').value;
+            const detail = document.getElementById('address-detail').value;
+            const isDefault = document.getElementById('address-default').checked;
+            
+            const user = userAuth.getCurrentUser();
+            const alertElement = document.getElementById('address-alert');
+            
+            // 验证表单
+            if (!name || !phone || !province || !city || !district || !detail) {
+                showAlert(alertElement, '请填写完整的地址信息', 'error');
+                return;
+            }
+            
+            const addressData = {
+                name, phone, province, city, district, detail, isDefault
+            };
+            
+            let result;
+            if (addressId) {
+                // 编辑地址
+                result = userAuth.updateAddress(user.id, addressId, addressData);
+            } else {
+                // 添加地址
+                result = userAuth.addAddress(user.id, addressData);
+            }
+            
+            if (result.success) {
+                showAlert(alertElement, result.message, 'success');
+                hideAddressForm();
+                loadAddresses();
+            } else {
+                showAlert(alertElement, result.message, 'error');
+            }
+        }
+
+        // 收藏夹相关函数
+        function loadFavorites() {
+            const user = userAuth.getCurrentUser();
+            const favorites = userAuth.getFavorites(user.id);
+            const favoritesList = document.getElementById('favorites-list');
+            const alertElement = document.getElementById('favorites-alert');
+            
+            favoritesList.innerHTML = '';
+            
+            if (favorites.length === 0) {
+                favoritesList.innerHTML = '<p class="empty-message">暂无收藏商品，快去浏览商品吧</p>';
+                return;
+            }
+            
+            favorites.forEach(productId => {
+                // 查找商品信息
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    renderFavorite(product);
+                }
+            });
+        }
+
+        function renderFavorite(product) {
+            const favoritesList = document.getElementById('favorites-list');
+            const favoriteItem = document.createElement('div');
+            favoriteItem.className = 'favorite-item';
+            favoriteItem.dataset.productId = product.id;
+            
+            favoriteItem.innerHTML = `
+                <div class="favorite-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="favorite-info">
+                    <div class="favorite-name">${product.name}</div>
+                    <div class="favorite-price">¥${product.price.toFixed(2)}</div>
+                </div>
+                <div class="favorite-actions">
+                    <button class="btn btn-sm btn-danger" onclick="removeFromFavorites('${product.id}')">取消收藏</button>
+                </div>
+            `;
+            
+            favoritesList.appendChild(favoriteItem);
+        }
+
+        function removeFromFavorites(productId) {
+            const user = userAuth.getCurrentUser();
+            const result = userAuth.updateFromFavorites(user.id, productId);
+            const alertElement = document.getElementById('favorites-alert');
+            
+            if (result.success) {
+                showAlert(alertElement, result.message, 'success');
+                loadFavorites();
+            } else {
+                showAlert(alertElement, result.message, 'error');
+            }
+        }
+
+        // 浏览历史相关函数
+        function loadBrowsingHistory() {
+            const user = userAuth.getCurrentUser();
+            const history = userAuth.getBrowsingHistory(user.id);
+            const historyList = document.getElementById('history-list');
+            const alertElement = document.getElementById('history-alert');
+            
+            historyList.innerHTML = '';
+            
+            if (history.length === 0) {
+                historyList.innerHTML = '<p class="empty-message">暂无浏览历史</p>';
+                return;
+            }
+            
+            history.forEach(productId => {
+                // 查找商品信息
+                const product = products.find(p => p.id === productId);
+                if (product) {
+                    renderHistoryItem(product);
+                }
+            });
+        }
+
+        function renderHistoryItem(product) {
+            const historyList = document.getElementById('history-list');
+            const historyItem = document.createElement('div');
+            historyItem.className = 'history-item';
+            
+            historyItem.innerHTML = `
+                <div class="history-image">
+                    <img src="${product.image}" alt="${product.name}">
+                </div>
+                <div class="history-info">
+                    <div class="history-name">${product.name}</div>
+                    <div class="history-price">¥${product.price.toFixed(2)}</div>
+                </div>
+            `;
+            
+            historyList.appendChild(historyItem);
+        }
+
+        function clearBrowsingHistory() {
+            if (confirm('确定要清空浏览历史吗？')) {
+                const user = userAuth.getCurrentUser();
+                const result = userAuth.clearBrowsingHistory(user.id);
+                const alertElement = document.getElementById('history-alert');
+                
+                if (result.success) {
+                    showAlert(alertElement, result.message, 'success');
+                    loadBrowsingHistory();
+                } else {
+                    showAlert(alertElement, result.message, 'error');
+                }
+            }
+        }
+
+        // 绑定表单提交事件
+        document.getElementById('address-form').addEventListener('submit', handleAddressSubmit);
+
+        // 页面切换时加载相应数据
+        function switchSection(sectionId) {
+            // 移除所有活动状态
+            document.querySelectorAll('.profile-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.querySelectorAll('.profile-menu button').forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // 激活选中的区域
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelector(`[onclick="switchSection('${sectionId}')"]`).classList.add('active');
+            
+            // 根据选中的区域加载对应数据
+            switch(sectionId) {
+                case 'address-management':
+                    loadAddresses();
+                    break;
+                case 'favorites':
+                    loadFavorites();
+                    break;
+                case 'browsing-history':
+                    loadBrowsingHistory();
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>

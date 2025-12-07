@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录 - Zz代刷商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Zz代刷商城</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="category.html">分类</a>
+                    <div class="dropdown-content">
+                        <a href="category.html?cat=electronics">电子产品</a>
+                        <a href="category.html?cat=clothing">服装</a>
+                        <a href="category.html?cat=home">家居</a>
+                        <a href="category.html?cat=books">书籍</a>
+                        <a href="category.html?cat=beauty">美妆</a>
+                        <a href="category.html?cat=sports">运动</a>
+                    </div>
+                </li>
+                <li><a href="about.html">关于我们</a></li>
+            </ul>
+            <div class="cart-icon">
+                <a href="cart.html">
+                    <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="购物车">
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main>
+        <section class="login">
+            <div class="login-container">
+                <h2>快手号登录</h2>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">快手号/手机号:</label>
+                        <input type="text" id="username" name="username" required placeholder="请输入快手号或手机号">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码:</label>
+                        <input type="password" id="password" name="password" required placeholder="请输入密码">
+                    </div>
+                    <div class="form-group remember-me">
+                        <input type="checkbox" id="remember" name="remember">
+                        <label for="remember">记住我</label>
+                    </div>
+                    <button type="submit" class="login-btn">登录</button>
+                    <div class="register-link">
+                        <p>还没有账号？<a href="register.html">立即注册</a></p>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2025 Zz代刷商城. 保留所有权利.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商品分类 - Zz代刷商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>Zz代刷商城</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="category.html" class="active">分类</a>
+                    <div class="dropdown-content">
+                        <a href="category.html?cat=electronics">电子产品</a>
+                        <a href="category.html?cat=clothing">服装</a>
+                        <a href="category.html?cat=home">家居</a>
+                        <a href="category.html?cat=books">书籍</a>
+                        <a href="category.html?cat=beauty">美妆</a>
+                        <a href="category.html?cat=sports">运动</a>
+                    </div>
+                </li>
+                <li><a href="about.html">关于我们</a></li>
+                <li><a href="customer-service.html">在线客服</a></li>
+            </ul>
+            <div class="user-actions">
+                <a href="login.html" id="login-btn" class="login-btn">登录</a>
+                <a href="register.html" id="register-btn" class="register-btn">注册</a>
+                <div id="user-info" class="user-info" style="display: none;">
+                    <span id="username-display"></span>
+                    <a href="profile.html" id="profile-btn">个人中心</a>
+                    <a href="order-history.html" id="order-history-btn">我的订单</a>
+                    <a href="#" id="logout-btn">登出</a>
+                </div>
+            </div>
+            <div class="cart-icon">
+                <a href="cart.html">
+                    <img src="https://cdn-icons-png.flaticon.com/512/34/34568.png" alt="购物车">
+                    <span id="cart-count">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- 主要内容区 -->
+    <main>
+        <section class="category-page">
+            <h2>商品分类</h2>
+            
+            <div class="category-container">
+                <!-- 分类列表 -->
+                <aside class="category-sidebar">
+                    <h3>所有分类</h3>
+                    <ul id="category-list">
+                        <li><a href="category.html" class="category-item">全部商品</a></li>
+                        <li><a href="category.html?cat=electronics" class="category-item">电子产品</a></li>
+                        <li><a href="category.html?cat=clothing" class="category-item">服装</a></li>
+                        <li><a href="category.html?cat=home" class="category-item">家居</a></li>
+                        <li><a href="category.html?cat=books" class="category-item">书籍</a></li>
+                        <li><a href="category.html?cat=beauty" class="category-item">美妆</a></li>
+                        <li><a href="category.html?cat=sports" class="category-item">运动</a></li>
+                    </ul>
+                </aside>
+
+                <!-- 商品列表 -->
+                <div class="category-products">
+                    <h3 id="category-title">全部商品</h3>
+                    <div id="category-product-grid" class="product-grid">
+                        <!-- 商品将由JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>&copy; 2025 Zz代刷商城. 保留所有权利.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

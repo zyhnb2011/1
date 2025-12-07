@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - Zz代刷商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">Zz代刷商城</a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-links">
+                        <li><a href="index.html">首页</a></li>
+                        <li class="dropdown">
+                            <a href="category.html">分类</a>
+                            <div class="dropdown-content">
+                                <a href="category.html?cat=electronics">电子产品</a>
+                                <a href="category.html?cat=clothing">服装</a>
+                                <a href="category.html?cat=home">家居</a>
+                                <a href="category.html?cat=books">书籍</a>
+                                <a href="category.html?cat=beauty">美妆</a>
+                                <a href="category.html?cat=sports">运动</a>
+                            </div>
+                        </li>
+                        <li><a href="about.html">关于我们</a></li>
+                        <li><a href="customer-service.html">在线客服</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <div class="auth-buttons" id="authButtons">
+                        <a href="login.html" class="login-btn">登录</a>
+                        <a href="register.html" class="register-btn">注册</a>
+                    </div>
+                    <div class="user-info" id="userInfo" style="display: none;">
+                        <span id="username"></span>
+                        <a href="profile.html" id="profile-btn">个人中心</a>
+                        <a href="order-history.html" id="order-history-btn">我的订单</a>
+                        <a href="#" id="logout">退出</a>
+                    </div>
+                    <div class="cart-icon">
+                        <a href="cart.html">
+                            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzkgMTc5Ij4KICA8cGF0aCBkPSJNMTY5LjUgMzguNmMtNC4zLTIuNS05LjYtNC4xLTE1LjQtNC4xcy0xMS4xIDEuNi0xNS40IDQuMWMtLjUgLjMtMS4xLjUtMS43LjctLjctLjItMS41LjMtMi4zLjMgLTQuOCAwLTkuMyAxLjgtMTMuMSA1LjQtMTMuMSAxMy4xIDAgMTkuOCAxNS43IDE5LjggMTkuOCAwIDQuOS0zLjggOS4xLTguNSA5LjFoLTgzLjNjLTQuOCAwLTguNS00LjItOC41LTkuMSAwLTQuNy0xNS44LTkuOS0xNS44LTE5LjggMC03LjkuNS0xMS4xIDUuNC0xMy4xIDQuMy0yLjUgOS42LTQuMSAxNS40LTQuMSA1LjggMCAxMS4xIDEuNiAxNS40IDQuMS41LjMuMTEuNS4xNy43LjcuMiAxLjUuMyAyLjMuMyA0LjggMCA5LjMgMS44IDEzLjEgNS40IDEzLjEgMTMuMSAwIDE5LjgtMTUuNyAxOS44LTE5LjggMHoiIGZpbGw9IiNmZmYiLz4KICA8cGF0aCBkPSJNODkuNSA4OS41Yy0xLjMyIDAtMi41LS40OS0zLjM5LTEuMjMtLjg5LS43NC0xLjI1LTEuNjItMS4wNC0yLjU1LjIyLS45My44My0xLjY1IDEuNjUtMi4xLjgtLjQ1IDEuNzMtLjY4IDIuNjItLjY4LjkgMCAxLjguMjMgMi42LjY4LjgzLjQ1IDEuNDQuMTEyIDEuNjUuMjEgLjk0LjY1IDEuODEgMS41MyAyLjU1Ljg5Ljc0IDEuMjUxIDEuNjIgMS4wNCAyLjU1LS4yMi45My0uODMuMTY1LTEuNjUuNjgtLjg0LjUyLTEuNzguNzUtMi43Ljc1aDYuNXYxMC4xYzAgMS4xLjkgMiAyeiIgZmlsbD0iIzMzMyIvPgogIDxwYXRoIGQ9Ik0xMjcuNSA4OS41Yy0xLjMyIDAtMi41LS40OS0zLjM5LTEuMjMtLjg5LS43NC0xLjI1LTEuNjItMS4wNC0yLjU1LjIyLS45My44My0xLjY1IDEuNjUtMi4xLjgtLjQ1IDEuNzMtLjY4IDIuNjItLjY4LjkgMCAxLjguMjMgMi42LjY4LjgzLjQ1IDEuNDQuMTEyIDEuNjUuMjEgLjk0LjY1IDEuODEgMS41MyAyLjU1Ljg5Ljc0IDEuMjUxIDEuNjIgMS4wNCAyLjU1LS4yMi45My0uODMuMTY1LTEuNjUuNjgtLjg0LjUyLTEuNzguNzUtMi43Ljc1aDYuNXYxMC4xYzAgMS4xLjkgMiAyeiIgZmlsbD0iIzMzMyIvPgogIDxwYXRoIGQ9Ik04OS41IDExNy41aDYuNXYxMC4xYzAgMS4xLjkgMiAyem0zOCAwdjEwLjFjMCAxLjEuOSAyIDJ6IiBmaWxsPSIjMzMzIi8+Cjwvc3ZnPg==" alt="购物车">
+                            <span class="cart-count" id="cartCount">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 关于我们内容 -->
+    <main class="about-main">
+        <section class="about-banner">
+            <div class="container">
+                <h1>关于我们</h1>
+                <p>打造优质的购买体验</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-section">
+                    <h2>Zz代刷商城简介</h2>
+                    <p></p>
+                    <p></p>
+                    <p></p>
+                </div>
+
+                <div class="about-section">
+                    <h2>我们的使命</h2>
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <h3>使命</h3>
+                            <p>通过优质服务让客户满意</p>
+                        </div>
+                        <div class="vision">
+                            <h3>愿景</h3>
+                            <p>成为用户信赖的首选代刷平台</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>核心价值观</h2>
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <h3>用户至上</h3>
+                            <p>始终将客户需求放在首位</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>诚信经营</h3>
+                            <p>以诚信为本建立公平的交易环境</p>
+                        </div>
+                        <div class="value-item">
+                            <h3>创新进取</h3>
+                            <p>不断优化提升用户体验</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>联系我们</h2>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <strong>客服热线QQ</strong>
+                            <span>3955810648</span>
+                        </div>
+                        <div class="contact-item">
+                            <strong>邮箱：</strong>
+                            <span>naypwo@126.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <strong>地址：</strong>
+                            <span>浙江温州</span>
+                        </div>
+                        <div class="contact-item">
+                            <strong>营业时间：</strong>
+                            <span>周五下午周六全天至周日上午</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>代刷商城</h3>
+                    <p>优质商品</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="category.html">分类</a></li>
+                        <li><a href="about.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>帮助中心</h4>
+                    <ul>
+                        <li><a href="#">购物指南</a></li>
+                        <li><a href="#">支付方式</a></li>
+                        <li><a href="#">售后服务</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系我们</h4>
+                    <p>客服QQ:3955810648</p>
+                    <p>邮箱:naypwo@126.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Zz代刷商城 版权所有</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
